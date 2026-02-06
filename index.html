@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Educational Agent</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f6f9;
+      color: #333;
+    }
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    main {
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    h1, h2 {
+      color: #2c3e50;
+    }
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      background: #3498db;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+    form {
+      margin-bottom: 20px;
+    }
+    input {
+      padding: 8px;
+      margin-right: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    pre {
+      background: #f9f9f9;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Educational Agent Website</h1>
+  </header>
+  <main>
+    <h2>Check Skill Gap</h2>
+    <form onsubmit="checkSkillGap(event)">
+      <label for="learnerId">Learner ID:</label>
+      <input type="number" id="learnerId" value="1" required>
+      <button type="submit">Check</button>
+    </form>
+
+    <h2>Other Actions</h2>
+    <button onclick="getCourses()">Get Courses</button>
+    <button onclick="getLearners()">Get Learners</button>
+
+    <h2>Results</h2>
+    <pre id="output">Results will appear here...</pre>
+  </main>
+
+  <script>
+    const API_BASE = "http://127.0.0.1:8000";
+
+    async function getCourses() {
+      const res = await fetch(`${API_BASE}/courses`);
+      document.getElementById("output").textContent = JSON.stringify(await res.json(), null, 2);
+    }
+
+    async function getLearners() {
+      const res = await fetch(`${API_BASE}/learners`);
+      document.getElementById("output").textContent = JSON.stringify(await res.json(), null, 2);
+    }
+
+    async function checkSkillGap(event) {
+      event.preventDefault();
+      const learnerId = document.getElementById("learnerId").value;
+      try {
+        const res = await fetch(`${API_BASE}/skill-gap/${learnerId}`);
+        const data = await res.json();
+        document.getElementById("output").textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        document.getElementById("output").textContent = "Error: " + err;
+      }
+    }
+  </script>
+</body>
+</html>
